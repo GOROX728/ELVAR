@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELVAR — Research Institute</title>
+<style>
+:root {
+  --bg:#080e1b;
+  --panel:#101b2e;
+  --blue:#3679d8;
+  --text:#edf3ff;
+  --muted:#9aabc4;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+header {
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #20304a;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:27px;font-weight:bold;letter-spacing:5px;color:white}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover {color:white}
+select {
+  background:#14233b;color:white;border:1px solid #314663;
+  padding:9px;border-radius:6px;
+}
+.hero {
+  min-height:570px;
+  padding:120px 8%;
+  background:radial-gradient(ellipse at 75% 30%,#183967 0%,transparent 55%);
+}
+.tag {color:#6ca9ff;letter-spacing:4px;font-size:12px}
+h1 {font-size:clamp(48px,8vw,90px);letter-spacing:8px;margin:20px 0}
+.hero p {max-width:650px;color:var(--muted);font-size:18px}
+.btn {
+  display:inline-block;margin-top:30px;padding:13px 25px;
+  background:var(--blue);color:white;text-decoration:none;
+  border-radius:5px;
+}
+section {padding:85px 8%}
+.section-title {font-size:32px;margin-bottom:15px}
+.subtitle {color:var(--muted);margin-bottom:35px}
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.card {
+  background:var(--panel);padding:28px;border:1px solid #243752;
+  border-radius:9px;transition:.2s;
+}
+.card:hover {border-color:var(--blue);transform:translateY(-4px)}
+.card h3 {margin-bottom:12px;color:#8bbaff}
+.card p {color:var(--muted);font-size:14px}
+.number {color:#578fe1;font-size:13px;letter-spacing:2px;margin-bottom:15px}
+.about {background:#0c1525}
+footer {
+  padding:35px 8%;border-top:1px solid #20304a;
+  color:var(--muted);font-size:13px;
+}
+@media(max-width:600px) {
+  header {padding:18px 5%}
+  nav {gap:12px}
+  .hero {padding:90px 6%;min-height:480px}
+  section {padding:65px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ELVAR.</div>
+  <nav>
+    <a href="#about" data-ru="О нас" data-en="About" data-zh="关于我们">О нас</a>
+    <a href="#research" data-ru="Исследования" data-en="Research" data-zh="研究">Исследования</a>
+    <a href="#projects" data-ru="Проекты" data-en="Projects" data-zh="项目">Проекты</a>
+    <a href="#contact" data-ru="Контакты" data-en="Contacts" data-zh="联系">Контакты</a>
+  </nav>
+  <select id="language" aria-label="Language">
+    <option value="ru">RU</option>
+    <option value="en">EN</option>
+    <option value="zh">中文</option>
+  </select>
+</header>
+
+<main>
+<div class="hero">
+  <div class="tag" data-ru="НАУКА • ТЕХНОЛОГИИ • БУДУЩЕЕ"
+       data-en="SCIENCE • TECHNOLOGY • FUTURE"
+       data-zh="科学 • 技术 • 未来">НАУКА • ТЕХНОЛОГИИ • БУДУЩЕЕ</div>
+  <h1>ELVAR</h1>
+  <p data-ru="Концепция международного многопрофильного научно-исследовательского института. Пространство для идей, исследований и открытий."
+     data-en="The concept of an international multidisciplinary research institute. A space for ideas, research and discovery."
+     data-zh="国际多学科科研机构的构想。一个汇聚思想、研究与发现的空间。">
+     Концепция международного многопрофильного научно-исследовательского института. Пространство для идей, исследований и открытий.
+  </p>
+  <a class="btn" href="#research" data-ru="Направления исследований" data-en="Research areas" data-zh="研究领域">Направления исследований</a>
+</div>
+
+<section class="about" id="about">
+  <h2 class="section-title" data-ru="О ELVAR" data-en="About ELVAR" data-zh="关于 ELVAR">О ELVAR</h2>
+  <p class="subtitle" data-ru="Научная объективность. Независимость. Международное сотрудничество."
+     data-en="Scientific objectivity. Independence. International cooperation."
+     data-zh="科学客观性。独立性。国际合作。">Научная объективность. Независимость. Международное сотрудничество.</p>
+  <div class="grid">
+    <div class="card">
+      <h3 data-ru="Наша идея" data-en="Our idea" data-zh="我们的理念">Наша идея</h3>
+      <p data-ru="Создание среды для междисциплинарных исследований и обмена знаниями."
+         data-en="Creating an environment for interdisciplinary research and knowledge exchange."
+         data-zh="建立跨学科研究与知识交流的环境。">Создание среды для междисциплинарных исследований и обмена знаниями.</p>
+    </div>
+    <div class="card">
+      <h3 data-ru="Наш подход" data-en="Our approach" data-zh="我们的方法">Наш подход</h3>
+      <p data-ru="Доказательность, научная этика, открытость результатов и ответственность."
+         data-en="Evidence, scientific ethics, openness of results and responsibility."
+         data-zh="注重证据、科研伦理、成果开放与责任。">Доказательность, научная этика, открытость результатов и ответственность.</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <h2 class="section-title" data-ru="Исследовательские направления" data-en="Research areas" data-zh="研究领域">Исследовательские направления</h2>
+  <p class="subtitle" data-ru="Шесть основных научных направлений ELVAR."
+     data-en="Six core research areas of ELVAR."
+     data-zh="ELVAR 的六个核心研究领域。">Шесть основных научных направлений ELVAR.</p>
+  <div class="grid">
+    <div class="card"><div class="number">01 / PHYSICS</div><h3 data-ru="Физика" data-en="Physics" data-zh="物理学">Физика</h3><p data-ru="Изучение фундаментальных законов природы."
+    data-en="Study of the fundamental laws of nature." data-zh="研究自然界的基本规律。">Изучение фундаментальных законов природы.</p></div>
+    <div class="card"><div class="number">02 / CHEMISTRY</div><h3 data-ru="Химия и материалы" data-en="Chemistry & Materials" data-zh="化学与材料">Химия и материалы</h3><p data-ru="Исследование веществ, структур и новых материалов."
+    data-en="Research on substances, structures and new materials." data-zh="研究物质、结构与新材料。">Исследование веществ, структур и новых материалов.</p></div>
+    <div class="card"><div class="number">03 / BIOLOGY</div><h3 data-ru="Биология" data-en="Biology" data-zh="生物学">Биология</h3><p data-ru="Изучение живых систем и биологических процессов."
+    data-en="Study of living systems and biological processes." data-zh="研究生命系统与生物过程。">Изучение живых систем и биологических процессов.</p></div>
+    <div class="card"><div class="number">04 / AI & IT</div><h3 data-ru="ИТ и искусственный интеллект" data-en="IT & Artificial Intelligence" data-zh="信息技术与人工智能">ИТ и искусственный интеллект</h3><p data-ru="Разработка программных решений и интеллектуальных систем."
+    data-en="Development of software and intelligent systems." data-zh="开发软件解决方案与智能系统。">Разработка программных решений и интеллектуальных систем.</p></div>
+    <div class="card"><div class="number">05 / ENGINEERING</div><h3 data-ru="Инженерия и робототехника" data-en="Engineering & Robotics" data-zh="工程与机器人技术">Инженерия и робототехника</h3><p data-ru="Проектирование технологий и роботизированных систем."
+    data-en="Design of technologies and robotic systems." data-zh="设计技术与机器人系统。">Проектирование технологий и роботизированных систем.</p></div>
+    <div class="card"><div class="number">06 / MATHEMATICS</div><h3 data-ru="Математика" data-en="Mathematics" data-zh="数学">Математика</h3><p data-ru="Математические модели, методы и вычисления."
+    data-en="Mathematical models, methods and computation." data-zh="数学模型、方法与计算。">Математические модели, методы и вычисления。</p></div>
+  </div>
+</section>
+
+<section class="about" id="projects">
+  <h2 class="section-title" data-ru="Проекты и исследования" data-en="Projects & Research" data-zh="项目与研究">Проекты и исследования</h2>
+  <p class="subtitle" data-ru="Будущая платформа научных инициатив ELVAR."
+     data-en="A future platform for ELVAR scientific initiatives."
+     data-zh="ELVAR 未来科研计划的平台。">Будущая платформа научных инициатив ELVAR.</p>
+  <div class="grid">
+    <div class="card"><h3 data-ru="Моделирование" data-en="Modelling" data-zh="建模">Моделирование</h3><p data-ru="Математическое моделирование сложных систем."
+    data-en="Mathematical modelling of complex systems." data-zh="复杂系统的数学建模。">Математическое моделирование сложных систем.</p></div>
+    <div class="card"><h3 data-ru="Открытые данные" data-en="Open Data" data-zh="开放数据">Открытые данные</h3><p data-ru="Анализ открытых научных и астрономических данных."
+    data-en="Analysis of open scientific and astronomical data." data-zh="分析开放科学与天文数据。">Анализ открытых научных и астрономических данных.</p></div>
+    <div class="card"><h3 data-ru="Научное ПО" data-en="Scientific Software" data-zh="科研软件">Научное ПО</h3><p data-ru="Инструменты для научных расчётов и анализа."
+    data-en="Tools for scientific calculations and analysis." data-zh="科学计算与分析工具。">Инструменты для научных расчётов и анализа.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title" data-ru="Контакты" data-en="Contacts" data-zh="联系">Контакты</h2>
+  <p class="subtitle" data-ru="ELVAR находится на стадии формирования концепции. Информация о будущих контактах появится позднее."
+     data-en="ELVAR is currently at the concept development stage. Future contact information will be published later."
+     data-zh="ELVAR 目前处于概念形成阶段。未来的联系信息将稍后公布。">
+     ELVAR находится на стадии формирования концепции. Информация о будущих контактах появится позднее.
+  </p>
+</section>
+</main>
+
+<footer>
+  © 2026 ELVAR — Research Institute Concept
+</footer>
+
+<script>
+const language = document.getElementById('language');
+language.addEventListener('change', () => {
+  const lang = language.value;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>ELVAR — Research Institute</title>
+<style>
+:root {
+  --bg:#080e19;
+  --panel:#101b2c;
+  --blue:#4b9cff;
+  --cyan:#65d5e8;
+  --white:#edf4ff;
+  --muted:#91a1b7;
+  --line:rgba(160,190,230,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+nav{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 7%;
+  background:rgba(8,14,25,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-size:25px;font-weight:800;
+  letter-spacing:5px;color:white;
+}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:white}
+.lang{
+  background:var(--panel);color:white;
+  border:1px solid var(--line);
+  padding:9px 12px;border-radius:7px;
+}
+.hero{
+  min-height:650px;
+  padding:120px 9% 100px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:
+  radial-gradient(ellipse at 80% 35%,rgba(36,111,205,.2),transparent 48%),
+  linear-gradient(120deg,#080e19,#0b1729);
+}
+.hero:after{
+  content:"";position:absolute;
+  width:480px;height:480px;border:1px solid rgba(75,156,255,.13);
+  border-radius:50%;right:-100px;top:70px;
+  box-shadow:0 0 0 55px rgba(75,156,255,.025),
+  0 0 0 110px rgba(75,156,255,.02);
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.eyebrow{
+  color:var(--cyan);font-size:12px;
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:25px;
+}
+h1{
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.05;letter-spacing:-3px;
+  margin-bottom:28px;
+}
+h1 span{
+  color:var(--blue);
+}
+.hero p{
+  color:#aab8ca;font-size:18px;
+  max-width:620px;margin-bottom:35px;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:14px 23px;border-radius:5px;
+  background:var(--blue);color:#06111f;
+  font-weight:700;font-size:13px;
+  display:inline-block;
+}
+.btn.secondary{
+  background:transparent;color:var(--white);
+  border:1px solid var(--line);
+}
+.section{padding:90px 9%}
+.section-head{margin-bottom:40px}
+.kicker{
+  color:var(--blue);font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;
+}
+h2{font-size:clamp(30px,5vw,43px);margin:10px 0}
+.subtitle{color:var(--muted);max-width:650px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.card{
+  padding:27px;background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:9px;min-height:190px;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(75,156,255,.55);
+}
+.number{color:var(--blue);font-size:12px;letter-spacing:2px}
+.card h3{font-size:19px;margin:18px 0 9px}
+.card p{color:var(--muted);font-size:14px}
+.about{
+  background:linear-gradient(110deg,#0d192b,#0a1220);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.about-content{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:60px;align-items:center;
+}
+.about-text p{color:#aab8ca;margin-top:18px}
+.principles{
+  display:grid;gap:12px;
+}
+.principle{
+  padding:17px 20px;
+  border-left:2px solid var(--blue);
+  background:rgba(255,255,255,.035);
+  color:#dce8f8;font-size:14px;
+}
+.project{
+  padding:28px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;
+}
+.project-tag{
+  color:var(--cyan);font-size:11px;
+  letter-spacing:2px;
+}
+.project h3{font-size:21px;margin:15px 0}
+.project p{color:var(--muted);font-size:14px}
+.notice{
+  margin-top:35px;padding:20px;
+  border:1px solid var(--line);
+  border-radius:7px;color:var(--muted);
+  font-size:13px;
+}
+footer{
+  padding:40px 9%;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  color:var(--muted);font-size:12px;
+}
+footer strong{color:white;letter-spacing:3px}
+@media(max-width:750px){
+  nav{padding:15px 5%}
+  .navlinks{gap:12px}
+  .navlinks a{display:none}
+  .hero{padding:100px 7%;min-height:570px}
+  .section{padding:70px 7%}
+  .grid{grid-template-columns:1fr}
+  .about-content{grid-template-columns:1fr;gap:30px}
+  footer{padding:30px 7%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">EL<span>V</span>AR</a>
+  <div class="navlinks">
+    <a href="#about" data-i="nav1">Об институте</a>
+    <a href="#research" data-i="nav2">Исследования</a>
+    <a href="#projects" data-i="nav3">Проекты</a>
+  </div>
+  <select class="lang" id="language" aria-label="Language">
+    <option value="ru">RU</option>
+    <option value="en">EN</option>
+    <option value="zh">中文</option>
+  </select>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow" data-i="eyebrow">Наука · Исследования · Будущее</div>
+    <h1>Исследуем.<br><span>Открываем.</span><br>Создаём.</h1>
+    <p data-i="hero">
+      ELVAR — концепция международного
+      многопрофильного научно-исследовательского института,
+      объединяющего различные области науки и технологий.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#research" data-i="button1">Направления исследований</a>
+      <a class="btn secondary" href="#about" data-i="button2">О проекте ELVAR</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="research">
+  <div class="section-head">
+    <div class="kicker" data-i="kicker1">01 / Research fields</div>
+    <h2 data-i="title1">Научные направления</h2>
+    <p class="subtitle" data-i="sub1">
+      Шесть фундаментальных направлений, формирующих основу исследовательской деятельности ELVAR.
+    </p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="number">01 — PHYSICS</div>
+      <h3 data-i="r1">Физика</h3>
+      <p data-i="d1">Изучение фундаментальных законов природы, материи и энергии.</p>
+    </article>
+    <article class="card">
+      <div class="number">02 — CHEMISTRY</div>
+      <h3 data-i="r2">Химия и материаловедение</h3>
+      <p data-i="d2">Исследование веществ, их свойств и перспективных материалов.</p>
+    </article>
+    <article class="card">
+      <div class="number">03 — BIOLOGY</div>
+      <h3 data-i="r3">Биологические науки</h3>
+      <p data-i="d3">Изучение живых систем и закономерностей биологических процессов.</p>
+    </article>
+    <article class="card">
+      <div class="number">04 — AI & IT</div>
+      <h3 data-i="r4">ИТ и искусственный интеллект</h3>
+      <p data-i="d4">Разработка вычислительных систем, алгоритмов и интеллектуальных технологий.</p>
+    </article>
+    <article class="card">
+      <div class="number">05 — ENGINEERING</div>
+      <h3 data-i="r5">Инженерия и робототехника</h3>
+      <p data-i="d5">Проектирование технических систем, автоматизации и робототехники.</p>
+    </article>
+    <article class="card">
+      <div class="number">06 — MATHEMATICS</div>
+      <h3 data-i="r6">Математика</h3>
+      <p data-i="d6">Математическое моделирование, анализ и теоретические исследования.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-content">
+    <div class="about-text">
+      <div class="kicker" data-i="kicker2">02 / About ELVAR</div>
+      <h2 data-i="title2">Наука без границ дисциплин</h2>
+      <p data-i="about1">
+        ELVAR задуман как независимый научно-исследовательский центр,
+        ориентированный на развитие фундаментальных и прикладных исследований.
+      </p>
+      <p data-i="about2">
+        Наша долгосрочная цель — создать пространство,
+        в котором специалисты разных областей смогут обмениваться знаниями,
+        проверять гипотезы и разрабатывать новые решения.
+      </p>
+    </div>
+    <div class="principles">
+      <div class="principle" data-i="p1">Научная объективность</div>
+      <div class="principle" data-i="p2">Доказательность и открытость</div>
+      <div class="principle" data-i="p3">Международное сотрудничество</div>
+      <div class="principle" data-i="p4">Научная этика и безопасность</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head">
+    <div class="kicker" data-i="kicker3">03 / Research projects</div>
+    <h2 data-i="title3">Исследовательская деятельность</h2>
+    <p class="subtitle" data-i="sub3">
+      Пространство для будущих научных инициатив и междисциплинарных разработок.
+    </p>
+  </div>
+  <div class="grid">
+    <article class="project">
+      <div class="project-tag">PROJECT 001</div>
+      <h3 data-i="pr1">Вычислительное моделирование</h3>
+      <p data-i="pd1">Концепция применения математических моделей и программных инструментов для научного анализа.</p>
+    </article>
+    <article class="project">
+      <div class="project-tag">PROJECT 002</div>
+      <h3 data-i="pr2">Анализ открытых данных</h3>
+      <p data-i="pd2">Изучение доступных научных наборов данных и поиск закономерностей.</p>
+    </article>
+    <article class="project">
+      <div class="project-tag">PROJECT 003</div>
+      <h3 data-i="pr3">Научные технологии</h3>
+      <p data-i="pd3">Разработка программных инструментов для исследовательских задач.</p>
+    </article>
+  </div>
+  <div class="notice" data-i="notice">
+    ELVAR находится на стадии формирования концепции. Представленные направления и проекты описывают планы развития, а не действующие лаборатории или завершённые исследования.
+  </div>
+</section>
+
+<footer>
+  <strong>ELVAR</strong>
+  <span data-i="footer">Научно-исследовательская инициатива · 2026</span>
+  <span>© ELVAR</span>
+</footer>
+
+<script>
+const translations = {
+en:{
+nav1:"About",nav2:"Research",nav3:"Projects",
+eyebrow:"Science · Research · Future",
+hero:"ELVAR is a concept for an international multidisciplinary research institute bringing together different fields of science and technology.",
+button1:"Research fields",button2:"About ELVAR",
+kicker1:"01 / Research fields",title1:"Research fields",
+sub1:"Six fundamental fields forming the foundation of ELVAR's research vision.",
+r1:"Physics",d1:"Exploring the fundamental laws of nature, matter and energy.",
+r2:"Chemistry and Materials Science",d2:"Research into substances, their properties and advanced materials.",
+r3:"Biological Sciences",d3:"Studying living systems and biological processes.",
+r4:"Information Technology and AI",d4:"Developing computational systems, algorithms and intelligent technologies.",
+r5:"Engineering and Robotics",d5:"Designing technical systems, automation and robotics.",
+r6:"Mathematics",d6:"Mathematical modelling, analysis and theoretical research.",
+kicker2:"02 / About ELVAR",title2:"Science beyond disciplines",
+about1:"ELVAR is envisioned as an independent research centre focused on fundamental and applied research.",
+about2:"Our long-term goal is to create a space where specialists from different fields can exchange knowledge, test hypotheses and develop new solutions.",
+p1:"Scientific objectivity",p2:"Evidence and openness",p3:"International cooperation",p4:"Research ethics and safety",
+kicker3:"03 / Research projects",title3:"Research activity",
+sub3:"A space for future scientific initiatives and interdisciplinary development.",
+pr1:"Computational Modelling",pd1:"A concept for applying mathematical models and software tools to scientific analysis.",
+pr2:"Open Data Analysis",pd2:"Exploring accessible scientific datasets and identifying patterns.",
+pr3:"Research Technologies",pd3:"Developing software tools for research tasks.",
+notice:"ELVAR is currently at the concept development stage. The fields and projects presented describe future plans, not active laboratories or completed research.",
+footer:"Research initiative · 2026"
+},
+zh:{
+nav1:"研究所",nav2:"研究领域",nav3:"项目",
+eyebrow:"科学 · 研究 · 未来",
+hero:"ELVAR 是一个国际多学科科研机构的概念，致力于连接不同科学与技术领域。",
+button1:"研究领域",button2:"关于 ELVAR",
+kicker1:"01 / 研究领域",title1:"科学研究方向",
+sub1:"构成 ELVAR 研究愿景的六个基础领域。",
+r1:"物理学",d1:"探索自然、物质和能量的基本规律。",
+r2:"化学与材料科学",d2:"研究物质、材料及其特性。",
+r3:"生物科学",d3:"研究生命系统和生物过程。",
+r4:"信息技术与人工智能",d4:"开发计算系统、算法和智能技术。",
+r5:"工程与机器人技术",d5:"设计工程系统、自动化与机器人技术。",
+r6:"数学",d6:"数学建模、分析与理论研究。",
+kicker2:"02 / 关于 ELVAR",title2:"跨越学科的科学",
+about1:"ELVAR 的愿景是建立一个专注于基础研究与应用研究的独立科研中心。",
+about2:"我们的长期目标是建立一个不同领域专家交流知识、验证假设并开发新方案的空间。",
+p1:"科学客观性",p2:"实证与开放",p3:"国际合作",p4:"科研伦理与安全",
+kicker3:"03 / 科研项目",title3:"研究活动",
+sub3:"未来科学计划与跨学科发展的空间。",
+pr1:"计算建模",pd1:"将数学模型和软件工具应用于科学分析的概念。",
+pr2:"开放数据分析",pd2:"研究公开科学数据并寻找规律。",
+pr3:"科研技术",pd3:"开发用于科研任务的软件工具。",
+notice:"ELVAR 目前处于概念形成阶段。这里展示的是未来发展计划，并非已经运营的实验室或已完成的研究。",
+footer:"科研倡议 · 2026"
+}
+};
+
+const original = {};
+document.querySelectorAll("[data-i]").forEach(el=>{
+  original[el.dataset.i]=el.textContent;
+});
+document.getElementById("language").addEventListener("change",function(){
+  const lang=this.value;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const key=el.dataset.i;
+    el.textContent=lang==="ru"?original[key]:(translations[lang][key]||original[key]);
+  });
+});
+</script>
+</body>
+</html>
